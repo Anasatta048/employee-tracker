@@ -132,7 +132,7 @@ const getStatusBg = (status) => {
                             >
                                 <option value="">Select Employee</option>
                                 <option v-for="employee in employees" :key="employee.id" :value="employee.id">
-                                    {{ employee.name }} ({{ employee.email }})
+                                    {{ employee.name }} ({{ employee.email }}){{ employee.role === 'admin' ? ' - Admin' : '' }}
                                 </option>
                             </select>
                         </div>
@@ -305,6 +305,10 @@ const getStatusBg = (status) => {
                             <div class="mt-3 text-center sm:mt-0 sm:text-left w-full">
                                 <h3 class="text-lg leading-6 font-medium text-gray-900 mb-4" id="modal-title">
                                     Time Tracking History - {{ employeeHistory?.employee?.name }}
+                                    <span v-if="employeeHistory?.employee?.role === 'admin'" 
+                                          class="ml-2 inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-purple-100 text-purple-800">
+                                        Admin
+                                    </span>
                                 </h3>
                                 
                                 <div v-if="historyLoading" class="text-center py-8">

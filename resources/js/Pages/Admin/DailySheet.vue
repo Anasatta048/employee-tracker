@@ -106,6 +106,7 @@ const exportPDF = async () => {
                         <tr>
                             <th>Employee Name</th>
                             <th>Email</th>
+                            <th>Role</th>
                             <th>Day Type</th>
                             <th>Clock In</th>
                             <th>Clock Out</th>
@@ -124,6 +125,7 @@ const exportPDF = async () => {
                             <tr>
                                 <td>${emp.employee_name}</td>
                                 <td>${emp.employee_email}</td>
+                                <td>${emp.employee_role || 'N/A'}</td>
                                 <td>${emp.is_weekday ? 'Weekday' : 'Weekend'}</td>
                                 <td>${emp.clock_in_time || 'N/A'}</td>
                                 <td>${emp.clock_out_time || 'N/A'}</td>
@@ -265,8 +267,16 @@ const openDetailsModal = (employee) => {
                             <tbody class="bg-white divide-y divide-gray-200">
                                 <tr v-for="employee in attendance.attendance" :key="employee.employee_id">
                                     <td class="px-6 py-4 whitespace-nowrap">
-                                        <div class="text-sm font-medium text-gray-900">{{ employee.employee_name }}</div>
-                                        <div class="text-sm text-gray-500">{{ employee.employee_email }}</div>
+                                        <div class="flex items-center space-x-2">
+                                            <div>
+                                                <div class="text-sm font-medium text-gray-900">{{ employee.employee_name }}</div>
+                                                <div class="text-sm text-gray-500">{{ employee.employee_email }}</div>
+                                            </div>
+                                            <span v-if="employee.employee_role === 'admin'" 
+                                                  class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-purple-100 text-purple-800">
+                                                Admin
+                                            </span>
+                                        </div>
                                     </td>
                                     <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                                         {{ employee.is_weekday ? 'Weekday' : 'Weekend' }}

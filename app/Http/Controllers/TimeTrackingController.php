@@ -548,7 +548,13 @@ class TimeTrackingController extends Controller
     }
     public function adminReports()
     {
-        $employees = User::where('role', 'employee')->where('is_approved', true)->get();
+        $employees = User::where(function($query) {
+            $query->where('role', 'employee')
+                  ->orWhere('role', 'admin');
+        })->where(function($query) {
+            $query->where('is_approved', true)
+                  ->orWhere('role', 'admin'); // Admins don't need approval
+        })->get();
         return Inertia::render('Admin/Reports', [
             'employees' => $employees,
         ]);
@@ -729,6 +735,7 @@ class TimeTrackingController extends Controller
                 'id' => $user->id,
                 'name' => $user->name,
                 'email' => $user->email,
+                'role' => $user->role,
             ],
             'time_logs' => $timeLogs,
         ]);
@@ -736,7 +743,7 @@ class TimeTrackingController extends Controller
 
     public function dailySheet()
     {
-        $employees = User::where('role', '!=', 'admin')->get(['id', 'name', 'email']);
+        $employees = User::all(['id', 'name', 'email', 'role']);
         return Inertia::render('Admin/DailySheet', [
             'employees' => $employees,
         ]);
@@ -799,6 +806,7 @@ class TimeTrackingController extends Controller
                 'employee_id' => $user->id,
                 'employee_name' => $user->name,
                 'employee_email' => $user->email,
+                'employee_role' => $user->role,
                 'date' => $date,
                 'is_weekday' => $isWeekday,
                 'clock_in_time' => $clockInTime,
@@ -871,6 +879,7 @@ class TimeTrackingController extends Controller
             $attendance->push([
                 'Employee Name' => $user->name,
                 'Email' => $user->email,
+                'Role' => $user->role,
                 'Date' => $date,
                 'Day Type' => $isWeekday ? 'Weekday' : 'Weekend',
                 'Clock In Time' => $clockInTime,
